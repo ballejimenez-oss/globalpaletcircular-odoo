@@ -1,0 +1,44 @@
+<odoo>
+  <menuitem id="menu_synology_root" name="Synology Conector" sequence="80"/>
+  <record id="view_synology_tree" model="ir.ui.view">
+    <field name="name">synology.connector.tree</field>
+    <field name="model">synology.connector</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="base_url"/>
+        <field name="webdav_path"/>
+        <field name="username"/>
+        <field name="active"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_synology_form" model="ir.ui.view">
+    <field name="name">synology.connector.form</field>
+    <field name="model">synology.connector</field>
+    <field name="arch" type="xml">
+      <form string="Conector Synology">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="base_url"/>
+            <field name="webdav_path"/>
+            <field name="username"/>
+            <field name="password" password="True" attrs="{'invisible':[('active','=',False)]}"/>
+            <field name="verify_ssl"/>
+            <field name="active"/>
+          </group>
+          <group>
+            <field name="nas_note" readonly="1" colspan="2"/>
+          </group>
+          <footer>
+            <button string="Probar conexión" type="object" name="action_test_connection" class="btn-primary"/>
+            <button string="Cerrar" class="btn-secondary" special="cancel"/>
+          </footer>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+</odoo>
